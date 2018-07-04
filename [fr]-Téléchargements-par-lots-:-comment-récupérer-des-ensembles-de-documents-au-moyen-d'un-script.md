@@ -1,3 +1,5 @@
+_Click [here](https://github.com/CNRS/Pangloss/wiki/%5Ben%5D-Batch-download) for an English version of this page._
+
 COCOON, le réservoir de données qui accueille la Collection Pangloss, met en oeuvre des protocoles et des modèles standards afin de faciliter l'interopérabilité et la ré-utilisabilité des ressources. Cela permet notamment de télécharger les fichiers par lots. Cette page fournit un exemple : elle explique comment télécharger toutes les ressources de la Collection Pangloss qui comportent une transcription au format XML. Cet exemple vise à donner une idée des possibilités ouvertes par ces standards (`rdf, sparql, edm`...).
 
 Voici des lignes de code qui permettent de récupérer tous les documents assortis de transcriptions au format XML.
