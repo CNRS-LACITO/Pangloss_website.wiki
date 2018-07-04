@@ -1,4 +1,4 @@
-_Click [here](https://github.com/CNRS/Pangloss/wiki/%5Bfr%5D-T%C3%A9l%C3%A9chargements-par-lots-:-comment-r%C3%A9cup%C3%A9rer-des-ensembles-de-documents-au-moyen-d'un-script) for a French version of this page._
+_Version française : cliquer [ici](https://github.com/CNRS/Pangloss/wiki/%5Bfr%5D-T%C3%A9l%C3%A9chargements-par-lots-:-comment-r%C3%A9cup%C3%A9rer-des-ensembles-de-documents-au-moyen-d'un-script)._
 
 COCOON, the repository that hosts the Pangloss Collection, uses standard protocols and models so as to facilitate interoperability and use of resources for a range of purposes. Batch download is among the possibilities that the design of COCOON is intended to facilitate. As an example, this page explains how to download all the resources in the Pangloss Collection that come with a transcription and annotation in XML format. This example aims to give a sense of the possibilities opened by the standards used at COCOON (`rdf, sparql, edm`...).
 
