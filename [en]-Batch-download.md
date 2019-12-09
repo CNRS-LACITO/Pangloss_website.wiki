@@ -4,27 +4,30 @@ COCOON, the repository that hosts the Pangloss Collection, uses standard protoco
 
 Here is the script; see below for comments.
 
-    PREFIX edm: <http://www.europeana.eu/schemas/edm/>
-    PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-    PREFIX dc: <http://purl.org/dc/elements/1.1/> 
-    PREFIX dcterms: <http://purl.org/dc/terms/> 
-    PREFIX ebucore: <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#>
+`PREFIX edm: <http://www.europeana.eu/schemas/edm/>`
+`PREFIX foaf: <http://xmlns.com/foaf/0.1/>`
+`PREFIX dc: <http://purl.org/dc/elements/1.1/>`
+`PREFIX dcterms: <http://purl.org/dc/terms/>`
+`PREFIX ebucore: <http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#>`
 
-    SELECT DISTINCT ?audioFile ?textFile ?lg ?cho WHERE {
-    ?aggr edm:aggregatedCHO  ?cho .
-    ?cho a edm:ProvidedCHO.
-    ?cho dc:subject ?lg FILTER regex(str(?lg), "^http://lexvo.org/id/iso639-3/")
-    ?cho edm:isGatheredInto <http://cocoon.huma-num.fr/pub/COLLECTION_crdo-COLLECTION_LACITO> .
-    ?cho  dcterms:accessRights "Freely available for non-commercial use" .
-    
-    ?aggr edm:hasView ?transcript .
-    ?transcript  dcterms:conformsTo <http://cocoon.huma-num.fr/pub/CHO_crdo-dtd_archive> .
-    ?transcript foaf:primaryTopic ?textFile .
+`SELECT DISTINCT ?audioFile ?textFile ?lg ?cho WHERE {`
+   `?aggr edm:aggregatedCHO  ?cho .`
 
-    ?aggr edm:hasView ?recording .
-    ?recording ebucore:sampleRate "22050" .
-    ?recording foaf:primaryTopic ?audioFile .
-    }
+   `?cho a edm:ProvidedCHO.`
+   `?cho dc:subject ?lg FILTER regex(str(?lg), "^http://lexvo.org/id/iso639-3/")`
+   `?cho edm:isGatheredInto <http://cocoon.huma-num.fr/pub/COLLECTION_cocoon-af3bd0fd-2b33-3b0b-a6f1-49a7fc551eb1> .`
+   `?cho  dcterms:accessRights "Freely available for non-commercial use" .`
+
+   `?aggr edm:hasView ?transcript .`
+   `?transcript  dcterms:conformsTo <http://cocoon.huma-num.fr/pub/CHO_cocoon-49aefa90-8c1f-3ba8-a099-0ebefc6a2aa7> .`
+
+
+   `?transcript foaf:primaryTopic ?textFile .`
+
+   `?aggr edm:hasView ?recording .`
+   `?recording ebucore:sampleRate "22050" .`
+   `?recording foaf:primaryTopic ?audioFile .`
+`}`
 
 Here are some block-by-block comments:
 
