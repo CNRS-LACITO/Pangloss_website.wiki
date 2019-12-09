@@ -30,17 +30,20 @@ Voici des lignes de code qui permettent de récupérer tous les documents assort
 
 Pour commenter un peu bloc par bloc, voilà ce que ça signifie:
 
-    ?aggr edm:aggregatedCHO  ?cho .
-    ?cho a edm:ProvidedCHO.
-    ?cho dc:subject ?lg FILTER regex(str(?lg), "^http://lexvo.org/id/iso639-3/")
-    ?cho edm:isGatheredInto <http://cocoon.huma-num.fr/pub/COLLECTION_crdo-COLLECTION_LACITO> .
-    ?cho  dcterms:accessRights "Freely available for non-commercial use" .
+    SELECT DISTINCT ?audioFile ?textFile ?lg ?cho WHERE {
+       ?aggr edm:aggregatedCHO  ?cho .
+
+       ?cho a edm:ProvidedCHO.
+       ?cho dc:subject ?lg FILTER regex(str(?lg), "^http://lexvo.org/id/iso639-3/")
+       ?cho edm:isGatheredInto <http://cocoon.huma-num.fr/pub/COLLECTION_cocoon-af3bd0fd-2b33-3b0b-a6f1-49a7fc551eb1> .
+       ?cho  dcterms:accessRights "Freely available for non-commercial use" .
 
 Sélectionne toutes les ressources de la collection Pangloss qui sont librement accessibles et récupère au passage l'identifiant des documents et la langue étudiée.
 
-    ?aggr edm:hasView ?transcript .
-    ?transcript  dcterms:conformsTo <http://cocoon.huma-num.fr/pub/CHO_crdo-dtd_archive> .
-    ?transcript foaf:primaryTopic ?textFile .
+       ?aggr edm:hasView ?transcript .
+       ?transcript  dcterms:conformsTo <http://cocoon.huma-num.fr/pub/CHO_cocoon-49aefa90-8c1f-3ba8-a099-0ebefc6a2aa7> .
+
+       ?transcript foaf:primaryTopic ?textFile .
 
 Sélectionne les URL des transcriptions qui sont au format Pangloss
 
